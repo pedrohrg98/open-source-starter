@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Source Starter</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #0001;
+}
+h1 { color: #176b45; }
+.task {
+  display: block;
+  padding: 12px;
+  margin: 10px 0;
+  background: #f0f5f2;
+  border-radius: 8px;
+}
+input { margin-right: 10px; }
+#progress {
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Open Source Starter 🌱</h1>
+  <p>Your first open-source contribution starts here.</p>
+  <h2>Getting Started Checklist</h2>
+
+  <label class="task"><input type="checkbox"> Create a GitHub account</label>
+  <label class="task"><input type="checkbox"> Explore open-source projects</label>
+  <label class="task"><input type="checkbox"> Read contribution guidelines</label>
+  <label class="task"><input type="checkbox"> Find a beginner-friendly issue</label>
+  <label class="task"><input type="checkbox"> Submit your first pull request</label>
+
+  <p id="progress">Progress: 0%</p>
+</div>
+
+<script>
+const checkboxes = document.querySelectorAll('input');
+const progress = document.getElementById('progress');
+
+function updateProgress() {
+  const completed = document.querySelectorAll('input:checked').length;
+  const percentage = Math.round(completed / checkboxes.length * 100);
+  progress.textContent = `Progress: ${percentage}%`;
+}
+
+checkboxes.forEach(box => {
+  box.addEventListener('change', updateProgress);
+});
+</script>
+</body>
+</html>
