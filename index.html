@@ -1,67 +1,242 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open Source Starter</title>
 <style>
+:root {
+  --bg:#0b1220;
+  --panel:#131f32;
+  --green:#39d98a;
+  --muted:#9aabc0;
+  --white:#f4f8ff;
+}
+* { box-sizing:border-box; }
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #222;
-  max-width: 650px;
-  margin: 50px auto;
-  padding: 20px;
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
 }
-.container {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px #0001;
+header {
+  padding:22px 7%;
+  border-bottom:1px solid #26344a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
-h1 { color: #176b45; }
+.logo {font-size:20px;font-weight:bold;}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:bold;
+}
+.lang {background:#26344a;color:white;}
+main {max-width:850px;margin:55px auto;padding:0 20px;}
+.hero {text-align:center;margin-bottom:35px;}
+.hero h1 {font-size:clamp(30px,6vw,48px);margin-bottom:10px;}
+.hero h1 span {color:var(--green);}
+.hero p,.muted {color:var(--muted);}
+.panel {
+  background:var(--panel);
+  border:1px solid #293951;
+  padding:25px;
+  border-radius:15px;
+  margin:20px 0;
+}
+.progress-bg {
+  height:12px;
+  background:#26344a;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:var(--green);
+  transition:.25s;
+}
 .task {
-  display: block;
-  padding: 12px;
-  margin: 10px 0;
-  background: #f0f5f2;
-  border-radius: 8px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:13px;
+  margin:8px 0;
+  background:#1b2a40;
+  border-radius:9px;
+  cursor:pointer;
 }
-input { margin-right: 10px; }
-#progress {
-  font-weight: bold;
-  margin-top: 20px;
+.task input {accent-color:var(--green);width:18px;height:18px;}
+.task:has(input:checked) span {
+  text-decoration:line-through;
+  color:var(--muted);
 }
+.guide {border-left:3px solid var(--green);padding-left:15px;margin:20px 0;}
+footer {text-align:center;color:var(--muted);padding:35px;}
+a {color:var(--green);}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Open Source Starter 🌱</h1>
-  <p>Your first open-source contribution starts here.</p>
-  <h2>Getting Started Checklist</h2>
+<header>
+  <div class="logo">🌱 Open Source Starter</div>
+  <button class="lang" id="language">English</button>
+</header>
 
-  <label class="task"><input type="checkbox"> Create a GitHub account</label>
-  <label class="task"><input type="checkbox"> Explore open-source projects</label>
-  <label class="task"><input type="checkbox"> Read contribution guidelines</label>
-  <label class="task"><input type="checkbox"> Find a beginner-friendly issue</label>
-  <label class="task"><input type="checkbox"> Submit your first pull request</label>
+<main>
+<section class="hero">
+  <h1 id="title">Sua jornada no <span>Open Source</span></h1>
+  <p id="subtitle">Aprenda, pratique e faça sua primeira contribuição.</p>
+</section>
 
-  <p id="progress">Progress: 0%</p>
-</div>
+<section class="panel">
+  <h2 id="checkTitle">🚀 Seu primeiro Pull Request</h2>
+  <p class="muted" id="checkDescription">Marque cada etapa conforme você avança.</p>
+  <div class="progress-bg">
+    <div class="progress-fill" id="bar"></div>
+  </div>
+  <strong id="progress">0% concluído</strong>
+  <div id="tasks"></div>
+  <button id="reset" class="lang">Reiniciar progresso</button>
+</section>
+
+<section class="panel">
+  <h2 id="guideTitle">📚 Como começar</h2>
+  <div id="guides"></div>
+</section>
+
+<section class="panel">
+  <h2 id="resourcesTitle">🔎 Onde encontrar projetos?</h2>
+  <p>Explore projetos reais e encontre oportunidades para contribuir:</p>
+  <ul>
+    <li><a href="https://github.com/topics/good-first-issue" target="_blank" rel="noopener">Good First Issue</a></li>
+    <li><a href="https://github.com/explore" target="_blank" rel="noopener">GitHub Explore</a></li>
+    <li><a href="https://opensource.guide/" target="_blank" rel="noopener">Open Source Guides</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  Open Source Starter · Open learning for everyone 🌱
+</footer>
 
 <script>
-const checkboxes = document.querySelectorAll('input');
-const progress = document.getElementById('progress');
+const translations = {
+pt: {
+title:'Sua jornada no <span>Open Source</span>',
+subtitle:'Aprenda, pratique e faça sua primeira contribuição.',
+checkTitle:'🚀 Seu primeiro Pull Request',
+checkDescription:'Marque cada etapa conforme você avança.',
+progress:'concluído',
+reset:'Reiniciar progresso',
+guideTitle:'📚 Como começar',
+resourcesTitle:'🔎 Onde encontrar projetos?',
+tasks:[
+'Criar uma conta no GitHub',
+'Explorar projetos de código aberto',
+'Ler as regras de contribuição',
+'Encontrar uma issue adequada ao seu nível',
+'Entender o código e testar localmente',
+'Criar uma branch para sua alteração',
+'Enviar um Pull Request',
+'Responder ao feedback dos mantenedores'
+],
+guides:[
+['1. Explore','Conheça projetos, leia a documentação e entenda o objetivo.'],
+['2. Escolha uma tarefa','Procure issues identificadas como good first issue.'],
+['3. Prepare sua contribuição','Leia o CONTRIBUTING.md e siga as instruções do projeto.'],
+['4. Envie sua alteração','Explique o que mudou e aguarde a revisão dos mantenedores.']
+]
+},
+en: {
+title:'Your <span>Open Source</span> journey',
+subtitle:'Learn, practice and make your first contribution.',
+checkTitle:'🚀 Your first Pull Request',
+checkDescription:'Check each step as you make progress.',
+progress:'completed',
+reset:'Reset progress',
+guideTitle:'📚 How to get started',
+resourcesTitle:'🔎 Where to find projects?',
+tasks:[
+'Create a GitHub account',
+'Explore open-source projects',
+'Read contribution guidelines',
+'Find an issue suited to your level',
+'Understand the code and test locally',
+'Create a branch for your changes',
+'Submit a Pull Request',
+'Respond to maintainer feedback'
+],
+guides:[
+['1. Explore','Discover projects, read documentation and understand their goals.'],
+['2. Choose a task','Look for issues labeled good first issue.'],
+['3. Prepare your contribution','Read CONTRIBUTING.md and follow project instructions.'],
+['4. Submit your changes','Explain your changes and wait for maintainer review.']
+]
+}
+};
 
-function updateProgress() {
-  const completed = document.querySelectorAll('input:checked').length;
-  const percentage = Math.round(completed / checkboxes.length * 100);
-  progress.textContent = `Progress: ${percentage}%`;
+let language='pt';
+let completed=JSON.parse(localStorage.getItem('oss-progress')||'[]');
+
+function render(){
+ const t=translations[language];
+ document.documentElement.lang=language==='pt'?'pt-BR':'en';
+ document.getElementById('title').innerHTML=t.title;
+ document.getElementById('subtitle').textContent=t.subtitle;
+ document.getElementById('checkTitle').textContent=t.checkTitle;
+ document.getElementById('checkDescription').textContent=t.checkDescription;
+ document.getElementById('guideTitle').textContent=t.guideTitle;
+ document.getElementById('resourcesTitle').textContent=t.resourcesTitle;
+ document.getElementById('reset').textContent=t.reset;
+ document.getElementById('language').textContent=language==='pt'?'English':'Português';
+
+ document.getElementById('tasks').innerHTML=t.tasks.map((task,i)=>
+ `<label class="task"><input type="checkbox" data-index="${i}" ${completed.includes(i)?'checked':''}><span>${task}</span></label>`
+ ).join('');
+
+ document.getElementById('guides').innerHTML=t.guides.map(g=>
+ `<div class="guide"><strong>${g[0]}</strong><br><span class="muted">${g[1]}</span></div>`
+ ).join('');
+
+ document.querySelectorAll('#tasks input').forEach(input=>{
+ input.addEventListener('change',()=>{
+ const i=Number(input.dataset.index);
+ completed=input.checked?[...completed,i]:completed.filter(x=>x!==i);
+ localStorage.setItem('oss-progress',JSON.stringify(completed));
+ updateProgress();
+ });
+ });
+ updateProgress();
 }
 
-checkboxes.forEach(box => {
-  box.addEventListener('change', updateProgress);
+function updateProgress(){
+ const percent=Math.round(completed.length/8*100);
+ document.getElementById('bar').style.width=percent+'%';
+ document.getElementById('progress').textContent=
+ percent+'% '+translations[language].progress;
+}
+
+document.getElementById('language').addEventListener('click',()=>{
+ language=language==='pt'?'en':'pt';
+ render();
 });
+
+document.getElementById('reset').addEventListener('click',()=>{
+ if(confirm(language==='pt'?'Deseja apagar seu progresso?':'Reset your progress?')){
+ completed=[];
+ localStorage.removeItem('oss-progress');
+ render();
+ }
+});
+
+render();
 </script>
 </body>
 </html>
